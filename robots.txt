@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cristian-y-susana/
+Disallow: /gracias/
+Sitemap: https://ragsparks.github.io/sitemap.xml
+Sitemap: https://ragsparks.github.io/angelo-miranda/sitemap.xml
