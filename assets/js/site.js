@@ -36,7 +36,7 @@
     ['Tienda completa', '1.290', '1.690', 'Para la mayoría de tiendas', '150', '10', ['Todo lo del Esencial', 'Tus clientes registrados, con email de aviso', 'Tus opiniones reales importadas', 'Informe de antes y después a los 90 días'], 'star'],
     ['Tienda grande', '1.890', '2.490', 'Para catálogos amplios', '300', '15', ['Todo lo de Tienda completa', 'Dos meses vigilando Google', 'Repaso de catálogo y precios contigo'], '']
   ];
-  if ($('plans')) $('plans').innerHTML = plans.map(p => `<div class="plan ${p[7]}"><div class="top"><h3>${p[0]}</h3>${p[7] ? '<span class="badge">Recomendado</span>' : ''}</div><p class="who">${p[3]}</p><div class="pr"><b>${p[1]}</b><i>€</i></div><div class="once">Precio de lanzamiento, una sola vez</div><div class="later">Precio normal: ${p[2]} €</div><div class="stats"><div><strong>${p[4]}</strong>productos máx.</div><div><strong>${p[5]} días</strong>laborables</div></div><ul>${p[6].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p[7] ? '' : 'line'}" href="#contacto" data-plan="${p[0]}">Empezar con ${p[0]}</a></div>`).join('');
+  if ($('plans')) $('plans').innerHTML = plans.map(p => `<div class="plan ${p[7]}"><div class="top"><h3>${p[0]}</h3>${p[7] ? '<span class="badge">Recomendado</span>' : ''}</div><p class="who">${p[3]}</p><div class="pr"><b>${p[1]}</b><i>€</i></div><div class="once">Precio de lanzamiento, una sola vez</div><div class="later">Precio normal: ${p[2]} €</div><div class="stats"><div><strong>${p[4]}</strong>productos máx.</div><div><strong>${p[5]} días</strong>laborables</div></div><ul>${p[6].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p[7] ? '' : 'line'}" href="#contacto" data-interes="el plan ${p[0]} (${p[1]} €)">Me interesa ${p[0]}</a><a class="meet" data-cita href="#contacto">o agenda una videollamada</a></div>`).join('');
 
   // Botones de pago (los enlaces se configuran en PAGOS, en index.html)
   const P = window.PAGOS || (typeof PAGOS !== 'undefined' ? PAGOS : {});
@@ -57,7 +57,24 @@
     return `<div class="pc"><div class="nm">${c[1]}</div><div class="amt">${c[2]} <small>+ IVA · ${c[3]}</small></div><p>${c[4]}</p>${btn}</div>`;
   }).join('');
 
-  // Los botones de plan rellenan el mensaje del formulario
+  // "Me interesa": abre un email ya escrito. "Agendar videollamada": página de citas de Google o email.
+  const MAIL = 'ragsparks@gmail.com';
+  const C = typeof CITA !== 'undefined' && /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(CITA) ? CITA : '';
+  const mailto = (subject, body) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const interes = x => mailto(`Me interesa: ${x}`,
+    `Hola, RAG Sparks:\n\nMe interesa ${x}. ¿Me contáis más?\n\nMi tienda: \nPlataforma: \n\n` +
+    `Me gustaría hablarlo en una videollamada por Google Meet. Me vienen bien estos días y horas: \n` +
+    `\nGracias.`);
+  const cita = C || mailto('Quiero agendar una videollamada',
+    'Hola, RAG Sparks:\n\nMe gustaría agendar una videollamada por Google Meet para hablar de mi tienda.\n\nMi tienda: \nMe vienen bien estos días y horas: \n\nGracias.');
+  document.querySelectorAll('[data-interes]').forEach(a => { a.href = interes(a.dataset.interes); });
+  document.querySelectorAll('[data-cita]').forEach(a => {
+    a.href = cita;
+    if (C) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  if (C) document.querySelectorAll('.cita-only').forEach(el => { el.hidden = false; });
+
+  // Los botones de pago sin enlace rellenan el mensaje del formulario
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-plan]');
     if (!a) return;
