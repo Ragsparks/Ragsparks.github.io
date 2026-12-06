@@ -44,7 +44,9 @@ Abre `index.html`, busca el bloque `const PAGOS = {` cerca del final y pega cada
 anticipoEsencial: "https://buy.stripe.com/xxxxxxxx",
 ```
 
-Mientras un enlace esté vacío, su botón dice "Pídenos el enlace de pago" y lleva al formulario. Solo se aceptan enlaces que empiezan por `https://buy.stripe.com/`.
+Mientras un enlace esté vacío, su botón dice "Pídenos el enlace de pago" y lleva al formulario. Solo se aceptan enlaces de `buy.stripe.com`, `book.stripe.com` (los de botón "Reservar") o `checkout.stripe.com`.
+
+**Estado (6 dic 2026):** los 6 enlaces ya están creados en Stripe y pegados en `PAGOS`. Recogen nombre, empresa (opcional), dirección de facturación y NIF. Muestran un mensaje propio tras el pago; cuando la web esté publicada se puede cambiar a redirigir a `/gracias/`.
 
 ## 4. Facturas
 

@@ -48,11 +48,11 @@
     ['mantBasico', 'Mantenimiento Básico', '39 €', 'al mes', 'Sin permanencia. Cancelas cuando quieras.'],
     ['mantCrecimiento', 'Mantenimiento Crecimiento', '119 €', 'al mes', 'Sin permanencia. Cancelas cuando quieras.']
   ];
-  const ok = u => /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(u || '');
+  const ok = u => /^https:\/\/(buy|book|checkout)\.stripe\.com\//.test(u || '');
   if ($('pay')) $('pay').innerHTML = pay.map(c => {
     const link = P[c[0]];
     const btn = ok(link)
-      ? `<a class="btn" href="${link}" rel="noopener">Pagar con tarjeta</a>`
+      ? `<a class="btn" href="${link}" rel="noopener">${c[0].startsWith('mant') ? 'Suscribirme' : 'Pagar con tarjeta'}</a>`
       : `<a class="btn line" href="#contacto" data-plan="${c[1]}">Pídenos el enlace de pago</a>`;
     return `<div class="pc"><div class="nm">${c[1]}</div><div class="amt">${c[2]} <small>+ IVA · ${c[3]}</small></div><p>${c[4]}</p>${btn}</div>`;
   }).join('');
