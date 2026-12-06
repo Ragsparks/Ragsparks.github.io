@@ -186,3 +186,4 @@ footer nav a{color:var(--soft);font-size:14px}
 .meet{font-size:14.5px;font-weight:600;color:var(--teal)}
 .plan .meet{display:block;text-align:center;margin-top:12px}
 .after .more{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--teal)}
+.cita-only .btn{white-space:normal;max-width:100%}
