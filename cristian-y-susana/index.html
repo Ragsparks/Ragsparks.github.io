@@ -15,7 +15,7 @@
    COLOUR ivory paper, deep olive, a muted gold accent, wine only on the wax seal
    TYPE Pinyon Script (pen) for the couple's names, IM Fell English (inked letterpress) for titles, Jost for reading text
    LAYOUT generous whitespace, centred sections; ivory and deep olive alternate; forms open in sheets */
-:root{color-scheme:light;--paper:#f7f3ec;--card:#fffdf9;--olive:#4f5530;--olive2:#3d4224;--sage:#8b9069;--ink:#2d301d;--muted:#66654f;--gold:#a8874f;--gold2:#d4bd8c;--wine:#6b2737;--sand:#efe8da;--ivory:#f4efe3;--line:rgba(45,48,29,.16);
+:root{color-scheme:light;--paper:#f7f3ec;--card:#fffdf9;--olive:#4f5530;--olive2:#3d4224;--sage:#8b9069;--ink:#2d301d;--muted:#66654f;--gold:#a8874f;--gold2:#d4bd8c;--wine:#6b2737;--sand:#efe8da;--ivory:#f4efe3;--line:rgba(45,48,29,.16);--foil:linear-gradient(115deg,#8a6a35 0%,#c9a868 22%,#f0dcaa 38%,#b8945a 52%,#8f6f3a 66%,#d8bd85 82%,#9b7b44 100%);--foil2:linear-gradient(115deg,#c9a868 0%,#f3e2b6 30%,#d8bd85 55%,#f6e8c2 75%,#c9a868 100%);
 --serif:"IM Fell English",Georgia,"Times New Roman",serif;--pen:"Pinyon Script","Snell Roundhand",cursive;--sans:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
 --felt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -26,14 +26,19 @@ body{margin:0;background:var(--paper) var(--grain);color:var(--ink);font:400 17p
 body.locked{overflow:hidden}
 a{color:inherit}
 h2{font:400 clamp(38px,6.6vw,60px)/1.1 var(--serif);margin:0 0 10px;color:var(--ink);text-wrap:balance}
-h2 em{font-style:italic;color:var(--gold)}
+h2 em{font-style:italic;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.foil,.caps,.mo .t{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.olv .caps,.hero.photo .caps{background-image:var(--foil2)}
+.c h2::after{content:"";display:block;width:120px;height:24px;margin:16px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 30'%3E%3Cg fill='none' stroke='%23a8874f' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M6 16q34-10 70 0t68-2'/%3E%3Cpath d='M40 13q-4-9 4-12 3 7-4 12zM58 16q2-10 10-10-1 8-10 10zM96 15q-3-9 5-12 2 8-5 12zM112 13q4-9 11-7-3 7-11 7z'/%3E%3C/g%3E%3Ccircle cx='76' cy='20' r='2' fill='%23a8874f'/%3E%3C/svg%3E") center/contain no-repeat}
+.olv.c h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 30'%3E%3Cg fill='none' stroke='%23d4bd8c' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M6 16q34-10 70 0t68-2'/%3E%3Cpath d='M40 13q-4-9 4-12 3 7-4 12zM58 16q2-10 10-10-1 8-10 10zM96 15q-3-9 5-12 2 8-5 12zM112 13q4-9 11-7-3 7-11 7z'/%3E%3C/g%3E%3Ccircle cx='76' cy='20' r='2' fill='%23d4bd8c'/%3E%3C/svg%3E")}
 .caps{font:500 12px/1.4 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .lead{max-width:40ch;margin:8px auto 0;color:var(--muted);text-wrap:balance}
 section{position:relative;overflow-x:clip;padding:clamp(84px,12vw,140px) max(6vw,20px)}
 .in-w{max-width:1040px;margin:0 auto;position:relative;z-index:1}
 .c{text-align:center}
 .olv{background:var(--olive) var(--felt);color:var(--ivory)}
-.olv h2{color:#fbf8f0}.olv .lead{color:#d9d6c2}.olv .caps{color:var(--gold2)}
+.olv h2{color:#fbf8f0}.olv .lead{color:#d9d6c2}
+.olv{will-change:clip-path}
 .snd{background:color-mix(in srgb,var(--sand) 72%,transparent)}
 .div{display:block;width:150px;height:30px;margin:14px auto 0;color:var(--gold)}
 svg{overflow:visible}
@@ -93,30 +98,51 @@ svg{overflow:visible}
 @keyframes pulse{50%{transform:scale(1.8);opacity:.3}}
 
 /* ===== PORTADA ===== */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:90px 20px 150px;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:80px 20px 130px;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.land{position:absolute;left:0;bottom:0;width:100%;height:48%;color:var(--sage);opacity:.7;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+.land{position:absolute;left:0;bottom:0;width:100%;height:34%}
+@media (min-aspect-ratio:4/3){.land{height:40%;bottom:-5vw}}
 .slides{position:absolute;inset:0;overflow:hidden}
 .slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 2.4s ease}
 .slide.on{opacity:1;animation:kb 10s ease-out both}
 @keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
 .hero.photo .slides::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(28,30,16,.25),rgba(28,30,16,.6))}
 .hero.photo .land{display:none}
-.hero.photo .names,.hero.photo .for p,.hero.photo .dframe .d1{color:#fbf8f0}
+.hero.photo .names,.hero.photo .for p,.hero.photo .place2,.hero.photo .cal .m,.hero.photo .wk b{color:#fbf8f0}
 .hero.photo .full,.hero.photo .for small,.hero.photo .d2,.hero.photo .cue{color:#ebe6d6}
-.hero.photo .caps{color:var(--gold2)}
-.hero.photo .dframe{border-color:rgba(255,255,255,.4)}
+.hero.photo .town,.hero.photo .wk small{color:#ebe6d6}.hero.photo .hero-frame{border-color:rgba(255,255,255,.4)}
 .hero-in{position:relative;z-index:2;max-width:720px}
-.for{margin-bottom:30px}
+.for{margin-bottom:clamp(14px,3vh,30px)}
 .for p{margin:0;font:italic 400 clamp(22px,4.4vw,30px)/1.2 var(--serif);color:var(--olive)}
 .for small{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.names{margin:0;font:400 clamp(64px,min(17vw,15svh),146px)/1.05 var(--pen);color:var(--ink)}
+.names{margin:0;font:400 clamp(58px,min(17vw,11svh),140px)/1.05 var(--pen);color:var(--ink)}
 .names span{display:block}
 .names .amp{font:400 .55em/1.1 var(--pen);color:var(--gold)}
-.full{margin:18px 0 26px;font:500 11.5px/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.dframe{display:inline-block;padding:16px 12px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:min(420px,86vw)}
-.dframe .d1{font:400 clamp(24px,4.6vw,32px)/1.15 var(--serif);color:var(--ink)}
-.dframe .d2{font-size:15px;color:var(--muted);margin-top:4px}
+.full{margin:clamp(10px,2vh,18px) 0 clamp(6px,1.5vh,20px);font:500 11.5px/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.hero-frame{position:absolute;inset:clamp(10px,2.2vw,22px);border:1px solid rgba(168,135,79,.55);pointer-events:none;z-index:1}
+.hero-frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(168,135,79,.25)}
+.hero-frame svg{position:absolute;width:clamp(34px,5vw,52px);height:auto;color:var(--gold)}
+.crest{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:clamp(10px,2vh,18px)}
+.crest .br{width:clamp(80px,16vw,120px);height:auto;color:var(--olive)}
+.crest .hseal{width:clamp(50px,9vw,64px);height:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(60,20,25,.35))}
+.names .amp{display:block;width:.8em;height:.62em;margin:-.04em auto -.02em}
+.cal{margin:20px auto 0;width:min(420px,88vw)}
+.cal .m{display:flex;align-items:center;gap:14px;font:400 22px/1 var(--serif);color:var(--ink)}
+.cal .m::before,.cal .m::after{content:"";flex:1;border-top:1px solid rgba(168,135,79,.6)}
+.cal .m i{font-style:italic;color:var(--gold)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px}
+.wk div{display:grid;gap:6px;justify-items:center;position:relative}
+.wk small{font:500 10px/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
+.wk b{font:300 22px/1 var(--sans);color:var(--ink);height:38px;display:grid;place-items:center}
+.wk .dim b{color:#a7a38f}
+.wk .on small,.wk .on b{color:var(--wine)}
+.wk .on b{font-weight:400;font-size:25px}
+.wk .on svg{position:absolute;left:50%;bottom:-6px;width:50px;translate:-50% 0;color:var(--wine);overflow:visible}
+.io .cal:not(.seen) .on path{stroke-dashoffset:1}
+.io .cal.seen .on path{animation:circ 1.4s cubic-bezier(.5,0,.3,1) 1s both}
+@keyframes circ{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.place2{font:400 clamp(22px,4.2vw,28px)/1.2 var(--serif);color:var(--ink);margin:18px 0 0}
+.town{font:500 11px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:2;display:grid;justify-items:center;gap:6px;font:500 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 .cue svg{width:18px;animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{50%{transform:translateY(6px)}}
@@ -166,10 +192,11 @@ svg{overflow:visible}
 .dress svg{flex:none;width:clamp(96px,16vw,130px);color:var(--olive)}
 .dress h3{font:400 30px/1.1 var(--serif);margin:0 0 8px}
 .dress p{margin:0;color:var(--muted)}
+.act::after,.dress::after,.hfeat::after{content:"";position:absolute;inset:7px;border:1px solid rgba(168,135,79,.32);border-radius:2px;pointer-events:none}
 
 /* ===== ACCIONES ===== */
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,28px);margin-top:44px}
-.act{font:inherit;color:var(--ink);text-align:center;border:1px solid var(--line);cursor:pointer;background:var(--card);border-radius:4px;padding:36px 24px 32px;display:grid;justify-items:center;gap:6px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s,box-shadow .4s,translate .4s,border-color .4s}
+.act{position:relative;font:inherit;color:var(--ink);text-align:center;border:1px solid var(--line);cursor:pointer;background:var(--card);border-radius:4px;padding:36px 24px 32px;display:grid;justify-items:center;gap:6px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s,box-shadow .4s,translate .4s,border-color .4s}
 .act:hover{translate:0 -4px;box-shadow:0 26px 44px -28px rgba(45,48,29,.55);border-color:rgba(168,135,79,.55)}
 .act svg{width:70px;height:70px;color:var(--olive)}
 .act h3{font:400 30px/1.1 var(--serif);margin:8px 0 0}
@@ -257,12 +284,13 @@ footer small{display:block;opacity:.6;margin-top:24px;font-size:13px}
 /* ===== MOVIMIENTO ===== */
 @media (prefers-reduced-motion:no-preference){
  @supports ((animation-timeline:view()) and (animation-range:entry)){
-  .day{view-timeline:--day}
-  .grow{animation:draw linear both;animation-timeline:--day;animation-range:entry 20% exit 50%}
  }
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.grow{stroke-dasharray:1;stroke-dashoffset:0}
+.road use{opacity:0;transition:opacity .7s}.road use.on{opacity:1}
+#nib{transition:opacity .4s}
+.badge{transition:border-color .6s,box-shadow .6s,color .6s}
+.mo.lit .badge{border-color:rgba(168,135,79,.7);box-shadow:0 0 0 5px rgba(168,135,79,.12),0 16px 30px -22px rgba(45,48,29,.55)}
 .io .rv:not(.seen),.io .rv-l:not(.seen),.io .rv-r:not(.seen),.io .rv-s:not(.seen),.io .rv-3d:not(.seen){opacity:0}
 .io .seen{animation:var(--an,rise) 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
 .io .rv{--an:rise}.io .rv-l{--an:fromL}.io .rv-r{--an:fromR}.io .rv-s{--an:soft}.io .rv-3d{--an:flip}
@@ -296,7 +324,12 @@ footer small{display:block;opacity:.6;margin-top:24px;font-size:13px}
  .two{grid-template-columns:minmax(0,1fr)}
  .dress{flex-direction:column;text-align:center}
  .drift.show{opacity:.22}
- .land{height:52%}
+ .land{height:30%}
+ .hero{padding:76px 18px 120px}
+ .names{font-size:clamp(58px,15vw,84px)}
+ .cal{margin-top:12px}
+ .wk b{height:32px;font-size:19px}
+ .place2{margin-top:10px}
  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:92dvh;border-width:1px 0 0}
  .dlg{padding-bottom:max(32px,env(safe-area-inset-bottom))}
 }
@@ -315,8 +348,12 @@ footer small{display:block;opacity:.6;margin-top:24px;font-size:13px}
    <path d="M22 9q1-6-3-9"/><path d="M22 8c6-8 20-8 24-1-7 5-17 6-24 1z"/><path d="M44 4q6-3 4-9"/>
    <circle cx="13" cy="18" r="6"/><circle cx="25" cy="17" r="6"/><circle cx="7" cy="29" r="5.6"/><circle cx="19" cy="28" r="6"/><circle cx="31" cy="28" r="5.6"/><circle cx="13" cy="39" r="5.6"/><circle cx="25" cy="39" r="5.6"/><circle cx="19" cy="49" r="5.2"/>
   </g>
+  <filter id="wc" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".6"/></filter>
+  <g id="crn" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 46V12Q2 2 12 2H46" stroke-width="1"/><path d="M8 30q0-14 8-19t18-3" stroke-width=".7"/><path d="M16 22q-6-3-6-9 6 1 6 9zM22 15q-2-6 2-10 3 5-2 10z" stroke-width=".7"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor" stroke="none"/></g>
+  <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a35"/><stop offset=".3" stop-color="#d2b273"/><stop offset=".48" stop-color="#f0dcaa"/><stop offset=".62" stop-color="#b8945a"/><stop offset=".85" stop-color="#d8bd85"/><stop offset="1" stop-color="#9b7b44"/></linearGradient>
   <!-- hoja de vid -->
   <g id="vleaf" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M30 58C28 50 26 46 20 44 12 46 4 42 6 34 0 30 2 20 10 20 8 12 16 6 22 12 24 4 36 4 38 12 44 6 52 12 50 20 58 20 60 30 54 34 56 42 48 46 40 44 34 46 32 50 30 58z"/><path d="M30 58V16M30 40L13 25M30 40l17-15M30 49L16 40M30 49l14-9" stroke-width=".6"/></g>
+  <g id="branch"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M118 20C90 18 60 26 30 20S6 12 2 14"/><path d="M78 21q4 9-3 13-5-2-2-7M36 20q-2-8 5-10"/></g><use href="#vleaf" transform="translate(86 6) rotate(-8) scale(.36)"/><use href="#vleaf" transform="translate(44 18) rotate(20) scale(.3)"/><use href="#vleaf" transform="translate(10 6) rotate(-30) scale(.24)"/></g>
  </defs>
 </svg>
 
@@ -348,13 +385,40 @@ footer small{display:block;opacity:.6;margin-top:24px;font-size:13px}
 
 <!-- ======= PORTADA ======= -->
 <header class="hero" id="inicio">
- <div class="hero-bg" aria-hidden="true"><div class="slides" id="slides"></div><svg class="land" id="land" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice"></svg></div>
+ <div class="hero-bg" aria-hidden="true"><div class="slides" id="slides"></div><svg class="land" id="land" viewBox="0 0 560 166" preserveAspectRatio="xMidYMax slice">
+  <defs>
+   <linearGradient id="lh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cdb0" stop-opacity=".75"/><stop offset="1" stop-color="#dfe0cb" stop-opacity=".2"/></linearGradient>
+   <linearGradient id="lh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8ae86" stop-opacity=".7"/><stop offset="1" stop-color="#c7c9a8" stop-opacity=".35"/></linearGradient>
+   <linearGradient id="lh3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f875d" stop-opacity=".75"/><stop offset="1" stop-color="#9aa079" stop-opacity=".6"/></linearGradient>
+   <radialGradient id="lsun"><stop offset="0" stop-color="#e9cf98" stop-opacity=".75"/><stop offset="1" stop-color="#e9cf98" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g data-p=".05">
+   <circle cx="404" cy="50" r="34" fill="url(#lsun)" opacity=".6"/>
+   <path filter="url(#wc)" d="M-10 84C60 64 120 60 196 72S330 52 402 58 510 76 570 66V170H-10z" fill="url(#lh1)"/>
+   <g fill="none" stroke="#4f5530" stroke-linecap="round"><path d="M0 84C70 64 130 60 200 72S330 52 400 58 510 76 560 66" stroke-width=".6" opacity=".5"/>
+   <g stroke-width=".6" opacity=".7"><path d="M120 66q-4-9 0-20 4 11 0 20zM120 66v3"/><path d="M131 67q-3-7 0-15 3 8 0 15zM131 67v2"/><path d="M452 70q-5-11 0-24 5 13 0 24zM452 70v3"/><path d="M464 71q-3-8 0-17 3 9 0 17z"/><path d="M292 64h34v-11l-17-8-17 8zM288 53l21-10 21 10M304 64v-6h6v6M297 56h4M317 56h4"/><path d="M326 64h10v-7l-5-3-5 3"/></g></g>
+  </g>
+  <g data-p=".11">
+   <path filter="url(#wc)" d="M-10 112C80 92 168 96 262 106S424 88 570 98V170H-10z" fill="url(#lh2)"/>
+   <g fill="none" stroke="#4f5530" stroke-linecap="round"><path d="M0 112C90 92 170 96 262 106S424 88 560 98" stroke-width=".7" opacity=".6"/>
+   <g stroke-width="1.25" stroke-dasharray=".1 5" opacity=".7"><path d="M0 118C90 98 170 102 262 112S424 94 560 104"/><path d="M0 126C90 107 170 111 262 120S424 103 560 112"/><path d="M0 134C90 116 170 120 262 128S424 112 560 121"/></g></g>
+  </g>
+  <g data-p=".2">
+   <path filter="url(#wc)" d="M-10 140C110 124 204 130 304 136S462 126 570 132V170H-10z" fill="url(#lh3)"/>
+   <g fill="none" stroke="#4f5530" stroke-linecap="round"><path d="M0 140C110 124 204 130 304 136S462 126 560 132" stroke-width=".8" opacity=".7"/>
+   <g stroke-width="1.5" stroke-dasharray=".1 6.5" opacity=".8"><path d="M0 147C110 132 204 138 304 143S462 134 560 139"/><path d="M0 155C110 141 204 147 304 151S462 143 560 147"/><path d="M0 163C110 150 204 156 304 160S462 152 560 156"/></g></g>
+   <g style="color:#4f5530" opacity=".85"><use href="#vleaf" transform="translate(22 118) rotate(-18) scale(.42)"/><use href="#grape" transform="translate(44 128) scale(.42)" style="color:#6b2737"/><use href="#vleaf" transform="translate(506 112) rotate(16) scale(.46)"/><use href="#grape" transform="translate(498 128) rotate(8) scale(.44)" style="color:#6b2737"/></g>
+  </g>
+ </svg></div>
+ <div class="hero-frame" aria-hidden="true"><svg viewBox="0 0 48 48" style="top:-8px;left:-8px"><use href="#crn"/></svg><svg viewBox="0 0 48 48" style="top:-8px;right:-8px;transform:scaleX(-1)"><use href="#crn"/></svg><svg viewBox="0 0 48 48" style="bottom:-8px;left:-8px;transform:scaleY(-1)"><use href="#crn"/></svg><svg viewBox="0 0 48 48" style="bottom:-8px;right:-8px;transform:scale(-1)"><use href="#crn"/></svg></div>
  <div class="hero-in">
+  <div class="crest rv" aria-hidden="true"><svg class="br" viewBox="0 0 120 40" style="transform:scaleX(-1)"><use href="#branch"/></svg><svg class="hseal" viewBox="0 0 100 100"><path d="M50 4c8 0 12 5 19 7s15 4 18 11 1 14 3 21-1 16-6 22-8 12-17 15-10 8-17 8-11-5-19-8-15-6-19-13-3-14-5-22-2-16 2-22 11-9 17-13S42 4 50 4z" fill="#6b2737"/><circle cx="50" cy="50" r="33" fill="#7a3343" stroke="#4f1b28" stroke-width="1"/><ellipse cx="40" cy="36" rx="14" ry="8" fill="#fff" opacity=".08" transform="rotate(-30 40 36)"/><circle cx="50" cy="50" r="28" fill="none" stroke="#d9bf8c" stroke-width=".8" opacity=".8"/><g stroke="#d9bf8c" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"><path d="M31 64q-6-13 1-26"/><path d="M69 64q6-13-1-26"/><path d="M29 54l-4-3M30 47l-4-3M32 40l-3-4M71 54l4-3M70 47l4-3M68 40l3-4"/></g><text x="50" y="58" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="22" fill="#f1e3c4">C&amp;S</text></svg><svg class="br" viewBox="0 0 120 40"><use href="#branch"/></svg></div>
   <div class="for rv"><p id="forNames">Querida familia y amigos</p><small id="seats">Os esperamos con muchas ganas</small></div>
   <div class="caps">Nos casamos</div>
-  <h1 class="names rv"><span>Cristian</span><span class="amp">&amp;</span><span>Susana</span></h1>
+  <h1 class="names rv"><span>Cristian</span><svg class="amp" viewBox="0 0 40 34" role="img" aria-label="y"><text x="20" y="27" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-style="italic" font-size="40" fill="url(#fg)">&amp;</text></svg><span>Susana</span></h1>
   <p class="full">Cristian de la Prida y Susana Álvarez</p>
-  <div class="dframe"><div class="d1" id="dTxt">Sábado, 21 de agosto de 2027</div><div class="d2">Hotel San Camilo · Navarrete, La Rioja</div></div>
+  <div class="cal rv" role="img" aria-label="Sábado, 21 de agosto de 2027" id="cal"><div class="m" id="calM">Agosto <i>2027</i></div><div class="wk" id="wk"></div></div>
+  <div class="place2">Hotel San Camilo</div><div class="town">Navarrete &nbsp;·&nbsp; La Rioja</div>
  <p class="rv" style="margin:22px 0 0"><button class="btn" data-open="dRsvp">Confirmar asistencia</button></p>
  </div>
  <a class="cue" href="#cuenta">Desliza<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -387,7 +451,6 @@ footer small{display:block;opacity:.6;margin-top:24px;font-size:13px}
  <div class="in-w c">
   <div class="caps rv">Horarios y momentos</div>
   <h2 class="rv">Así será el día</h2>
-  <svg class="div rv" viewBox="0 0 150 30" aria-hidden="true"><g class="ink" style="stroke-width:1.8"><path d="M6 16q34-10 70 0t68-2"/><path d="M40 13q-4-9 4-12 3 7-4 12zM58 16q2-10 10-10-1 8-10 10zM96 15q-3-9 5-12 2 8-5 12zM112 13q4-9 11-7-3 7-11 7z"/></g><circle cx="76" cy="20" r="2" fill="currentColor"/></svg>
  </div>
  <div class="day" id="day">
   <svg class="road" id="road" aria-hidden="true"></svg>
@@ -599,7 +662,10 @@ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 /* fecha */
 const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-$("#dTxt").textContent=`${DIAS[BODA.getDay()]}, ${BODA.getDate()} de ${MESES[BODA.getMonth()]} de ${BODA.getFullYear()}`;
+{const dow=(BODA.getDay()+6)%7,ini=new Date(BODA.getFullYear(),BODA.getMonth(),BODA.getDate()-dow),L=["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"],mes=MESES[BODA.getMonth()];
+ $("#wk").innerHTML=L.map((l,i)=>{const d=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i),on=i===dow;return `<div class="${on?"on":i<3?"dim":""}"><small>${l}</small><b>${d.getDate()}</b>${on?'<svg viewBox="0 0 60 56" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" d="M33 4C15 2 4 14 5 28s14 24 28 23 23-12 22-25S44 7 30 6c-6 0-10 2-12 4"/></svg>':""}</div>`}).join("");
+ $("#calM").innerHTML=`${mes[0].toUpperCase()+mes.slice(1)} <i>${BODA.getFullYear()}</i>`;
+ $("#cal").setAttribute("aria-label",`${DIAS[BODA.getDay()]}, ${BODA.getDate()} de ${mes} de ${BODA.getFullYear()}`);}
 
 /* personalización */
 if(inv){
@@ -686,7 +752,18 @@ function drawRoad(){
  let d=`M${x0} 0`;const seg=12;
  for(let k=1;k<=seg;k++){const y=H*k/seg,yc=H*(k-.5)/seg;d+=` Q${(x0+(k%2?amp:-amp)).toFixed(1)} ${yc.toFixed(1)} ${x0} ${y.toFixed(1)}`}
  let lv="";for(let k=1;k<seg*2;k+=2){const y=H*k/(seg*2),sd=k%4===1?1:-1;lv+=`<use href="#lf" transform="translate(${x0} ${y.toFixed(1)}) rotate(${sd>0?-35:215}) scale(.62)"/>`}
- road.innerHTML=`<path class="grow" pathLength="1" d="${d}" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>${lv}`;
+ road.innerHTML=`<path d="${d}" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 6" stroke-linecap="round" opacity=".45"/><path id="roadP" d="${d}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>${lv}<g id="nib" style="opacity:0"><circle r="9" fill="none" stroke="#a8874f" stroke-opacity=".35"/><circle r="3.6" fill="#a8874f"/></g>`;
+ road.querySelectorAll("use").forEach(u=>u.dataset.y=u.getAttribute("transform").match(/translate\([\d.]+ ([\d.]+)/)[1]);
+ roadL=$("#roadP").getTotalLength();$("#roadP").style.strokeDasharray=roadL;inkRoad();
+}
+let roadL=0;
+function inkRoad(){
+ const p=document.getElementById("roadP"),nib=document.getElementById("nib");if(!p||!roadL)return;
+ const r=day.getBoundingClientRect();let t=reduce?1:Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));
+ p.style.strokeDashoffset=roadL*(1-t);
+ const pt=p.getPointAtLength(roadL*t);nib.setAttribute("transform",`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);nib.style.opacity=t>0&&t<1?1:0;
+ road.querySelectorAll("use").forEach(u=>u.classList.toggle("on",+u.dataset.y<=pt.y+4));
+ $$(".mo").forEach(m=>m.classList.toggle("lit",m.offsetTop+m.offsetHeight/2<=pt.y+6));
 }
 const roadRO=new ResizeObserver(drawRoad);roadRO.observe(day);
 
@@ -708,15 +785,13 @@ if(FOTOS_PORTADA.length){
  $("#slides").innerHTML=FOTOS_PORTADA.map(u=>`<div class="slide" style="background-image:url('${encodeURI(u)}')"></div>`).join("");
  const sl=$$(".slide");let k=0;sl[0].classList.add("on");
  if(sl.length>1&&!reduce)setInterval(()=>{sl[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on")},6500);
-}else{
- const line=(fn,st=20)=>{let d=`M-20 ${fn(-20).toFixed(1)}`;for(let x=0;x<=1220;x+=st)d+=` L${x} ${fn(x).toFixed(1)}`;return d};
- const far1=x=>215+24*Math.sin(x/210+.6)+10*Math.sin(x/90),far2=x=>250+18*Math.sin(x/160+2.2);
- const mid=x=>318+20*Math.sin(x/260+1.1);
- let rows="";
- for(let r=0;r<7;r++){const off=r*(15+r*5),fn=x=>mid(x)+off;rows+=`<path d="${line(fn)}" fill="none" stroke="currentColor" stroke-width="${(1.6+r*.55).toFixed(2)}" stroke-dasharray="0.1 ${(9+r*3.2).toFixed(1)}" stroke-linecap="round"/><path d="${line(fn)}" fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"/>`}
- land.innerHTML=`<g data-p=".06" fill="none" stroke="currentColor" stroke-width=".9"><path d="${line(far1)}"/><path d="${line(far2)}" opacity=".7"/><path d="M820 ${(far2(820)-2).toFixed(0)}v-16h40v16M816 ${(far2(820)-17).toFixed(0)}l24-10 24 10" stroke-width=".8"/></g>
- <g data-p=".14">${rows}</g>
- <g data-p=".26">${tree(110,520,1.5)}${tree(1110,520,1.25)}</g>`;
+}
+/* cortina: las secciones oliva se abren desde el centro al entrar */
+const olvs=$$("section.olv");
+function curtains(){
+ if(reduce)return;
+ olvs.forEach(o=>{const r=o.getBoundingClientRect();let t=(innerHeight-r.top)/(innerHeight*.75);t=Math.max(0,Math.min(1,t));const e=1-Math.pow(1-t,3);
+  o.style.clipPath=e>=1?"none":`inset(0 ${(44*(1-e)).toFixed(2)}% round ${(36*(1-e)).toFixed(1)}px)`});
 }
 /* movimiento suave al deslizar: paisaje en capas y ramas del fondo */
 const drift=$("#drift"),dr1=$(".dr1"),dr2=$(".dr2"),landLayers=[...land.querySelectorAll("[data-p]")];
@@ -725,6 +800,7 @@ function onScroll(){
  tickS=false;const y=scrollY;
  if(y<innerHeight*1.3)landLayers.forEach(g=>g.setAttribute("transform",`translate(0 ${(y*g.dataset.p).toFixed(1)})`));
  dr1.style.transform=`translate3d(${(Math.sin(y/1400)*14).toFixed(1)}px,${(Math.sin(y/900)*46).toFixed(1)}px,0) rotate(${(10+Math.sin(y/1300)*7).toFixed(2)}deg)`;
+ curtains();inkRoad();
  dr2.style.transform=`translate3d(${(Math.cos(y/1600)*12).toFixed(1)}px,${(Math.cos(y/1000)*54).toFixed(1)}px,0) rotate(${(-4+Math.cos(y/1500)*6).toFixed(2)}deg)`;
 }
 if(!reduce){addEventListener("scroll",()=>{if(!tickS){tickS=true;requestAnimationFrame(onScroll)}},{passive:true});}
@@ -757,7 +833,8 @@ if(!reduce&&"IntersectionObserver" in window){
  const els=$$(".rv,.rv-l,.rv-r,.rv-s,.rv-3d");
  els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>els.includes(c));el.style.setProperty("--d",(Math.min(sib.indexOf(el),5)*.12)+"s")});
  const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");revIO.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
- els.forEach(el=>revIO.observe(el));
+ const go=()=>els.forEach(el=>revIO.observe(el));
+ if(sobre.classList.contains("gone"))go();else new MutationObserver((_,mo)=>{if(sobre.classList.contains("gone")){mo.disconnect();go()}}).observe(sobre,{attributes:true,attributeFilter:["class"]});
 }
 
 /* inclinación 3D */
